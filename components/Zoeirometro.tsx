@@ -19,7 +19,7 @@ export default function Zoeirometro({ t, github }: Props) {
 
       <Tilt className={s.shot}>
         <img
-          src={asset('/zoeirometro/inicio.webp')}
+          src={asset('/prints/inicio.webp')}
           alt={t.shotAlt}
           width={1280}
           height={760}
