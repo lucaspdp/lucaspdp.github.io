@@ -44,12 +44,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A altura é sempre um número inteiro de linhas, e o respiro fica fora do
+   recorte: assim a linha mais antiga some inteira, nunca pela metade. E o
+   painel cresce com os eventos em vez de reservar linhas vazias. */
 .list {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: calc(var(--lines) * 1.5em + 1rem);
-  padding: 0.5rem 0.9rem;
+  max-height: calc(var(--lines) * 1.5em);
+  margin: 0.5rem 0.9rem;
   overflow: hidden;
 }
 

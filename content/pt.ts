@@ -19,10 +19,23 @@ const pt = {
 
   hero: {
     role: 'Engenheiro de software em São José do Rio Preto',
+    roleShort: 'Engenheiro de software · Rio Preto, SP',
     lead: 'Construo sistemas web de ponta a ponta: a API, o banco, o tempo real e a interface que alguém vai usar o dia inteiro.',
     logTitle: 'Linha aberta',
-    hint: 'Clique no fundo para emitir um evento.',
-    hintTouch: 'Toque no fundo para emitir um evento.',
+    hint: 'Clique no fundo para mandar uma onda.',
+    hintTouch: 'Toque no fundo para mandar uma onda.',
+    tapHere: 'Toque aqui',
+    clickHere: 'Clique aqui',
+    cta: 'Ver trabalho',
+    contact: 'Contato',
+    next: 'Sobre',
+    status: {
+      connect: 'você entrou',
+      wave: 'onda enviada',
+      copy: 'saudação copiada',
+      at: 'você está em',
+      places: { topo: 'início', sobre: 'sobre', trabalho: 'trabalho', zoeirometro: 'zoeirômetro', contato: 'contato' },
+    },
   },
 
   about: {

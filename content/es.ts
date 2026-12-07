@@ -21,10 +21,23 @@ const es: Content = {
 
   hero: {
     role: 'Ingeniero de software en São José do Rio Preto, Brasil',
+    roleShort: 'Ingeniero de software · Rio Preto, Brasil',
     lead: 'Construyo sistemas web de punta a punta: la API, la base de datos, el tiempo real y la interfaz que alguien va a usar todo el día.',
     logTitle: 'Línea abierta',
-    hint: 'Haz clic en el fondo para emitir un evento.',
-    hintTouch: 'Toca el fondo para emitir un evento.',
+    hint: 'Haz clic en el fondo para mandar una onda.',
+    hintTouch: 'Toca el fondo para mandar una onda.',
+    tapHere: 'Toca aquí',
+    clickHere: 'Haz clic aquí',
+    cta: 'Ver trabajo',
+    contact: 'Contacto',
+    next: 'Sobre mí',
+    status: {
+      connect: 'ya entraste',
+      wave: 'onda enviada',
+      copy: 'saludo copiado',
+      at: 'estás en',
+      places: { topo: 'el inicio', sobre: 'sobre mí', trabalho: 'trabajo', zoeirometro: 'zoeirômetro', contato: 'contacto' },
+    },
   },
 
   about: {

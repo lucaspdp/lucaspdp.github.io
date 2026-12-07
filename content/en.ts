@@ -21,10 +21,23 @@ const en: Content = {
 
   hero: {
     role: 'Software engineer in São José do Rio Preto, Brazil',
+    roleShort: 'Software engineer · Rio Preto, Brazil',
     lead: 'I build web systems end to end: the API, the database, the realtime layer and the interface someone will use all day.',
     logTitle: 'Open line',
-    hint: 'Click the background to emit an event.',
-    hintTouch: 'Tap the background to emit an event.',
+    hint: 'Click the background to send a wave.',
+    hintTouch: 'Tap the background to send a wave.',
+    tapHere: 'Tap here',
+    clickHere: 'Click here',
+    cta: 'See the work',
+    contact: 'Contact',
+    next: 'About',
+    status: {
+      connect: 'you’re in',
+      wave: 'wave sent',
+      copy: 'greeting copied',
+      at: 'you’re at',
+      places: { topo: 'the top', sobre: 'about', trabalho: 'work', zoeirometro: 'zoeirômetro', contato: 'contact' },
+    },
   },
 
   about: {
