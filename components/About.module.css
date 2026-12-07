@@ -1,0 +1,91 @@
+.about {
+  background: var(--gelo);
+  color: var(--noite);
+  padding: clamp(5rem, 12vw, 10rem) var(--gutter);
+}
+
+.statement {
+  font-size: clamp(2.6rem, 7.2vw, 7.5rem);
+  max-width: 14em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3rem var(--gutter);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.body {
+  display: grid;
+  gap: 1.1em;
+  align-content: start;
+  max-width: 32rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1.5px solid rgb(10 13 56 / 0.16);
+}
+
+.facts > div:last-child {
+  border-bottom: 1.5px solid rgb(10 13 56 / 0.16);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--gutter);
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.stack h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.stack ul {
+  font-size: clamp(2.8rem, 6.4vw, 6.5rem);
+  line-height: 0.92;
+}
+
+.stack li {
+  width: fit-content;
+  transition:
+    color 0.2s,
+    translate 0.4s var(--ease);
+}
+
+.stack li:hover {
+  color: var(--cobalto);
+  translate: 0.12em 0;
+}
+
+@media (max-width: 820px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .stack {
+    grid-template-columns: 1fr;
+  }
+}

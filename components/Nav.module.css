@@ -1,0 +1,85 @@
+/* difference faz o menu virar amarelo no cobalto e escuro no gelo sem
+   precisar saber em que seção está */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.1rem var(--gutter);
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: 0.95rem;
+  transition: translate 0.45s var(--ease);
+}
+
+:global(html[data-scroll='down']) .nav:not(:focus-within) {
+  translate: 0 -110%;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.brand {
+  font-family: var(--font-mono), monospace;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-right: auto;
+}
+
+.links,
+.langs {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.links a {
+  position: relative;
+  padding: 0.3rem 0;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
+.links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.langs {
+  gap: 0.2rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.langs a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: 99px;
+  opacity: 0.6;
+}
+
+.langs a:hover {
+  opacity: 1;
+}
+
+.langs a[aria-current] {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+@media (max-width: 720px) {
+  .links {
+    display: none;
+  }
+}

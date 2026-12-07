@@ -1,0 +1,69 @@
+.work {
+  background: var(--noite);
+  padding: clamp(5rem, 12vw, 10rem) 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 2rem var(--gutter);
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.title {
+  font-size: clamp(4rem, 13vw, 13rem);
+}
+
+.intro {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  padding-bottom: 0.6rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 3fr);
+  gap: 1rem var(--gutter);
+  padding: 2rem var(--gutter);
+  border-top: 1.5px solid rgb(232 235 255 / 0.16);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.item:last-child {
+  border-bottom: 1.5px solid rgb(232 235 255 / 0.16);
+}
+
+.item:hover {
+  background: var(--sinal);
+  color: var(--noite);
+}
+
+.name {
+  font-size: clamp(1.9rem, 3.6vw, 3.6rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.what {
+  max-width: 34rem;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.2rem 0.9rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  line-height: 1.9;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .item {
+    grid-template-columns: 1fr;
+  }
+}

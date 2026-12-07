@@ -1,0 +1,71 @@
+.contact {
+  background: var(--cobalto);
+  padding-top: clamp(4rem, 9vw, 8rem);
+  overflow: hidden;
+}
+
+.band {
+  width: max-content;
+  font-size: clamp(6rem, 24vw, 26rem);
+  line-height: 0.8;
+  white-space: nowrap;
+  color: var(--sinal);
+  padding-left: var(--gutter);
+  will-change: transform;
+}
+
+.inner {
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  max-width: 62rem;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.body {
+  margin-top: 1.2rem;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.8rem;
+  margin-top: 2.2rem;
+  font-weight: 600;
+}
+
+.copy {
+  padding: 0.9rem 1.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--sinal);
+  color: var(--noite);
+  font-weight: 600;
+  transition: scale 0.2s var(--ease);
+}
+
+.copy:hover {
+  scale: 1.04;
+}
+
+.copy:active {
+  scale: 0.97;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.4rem var(--gutter);
+  border-top: 1.5px solid rgb(232 235 255 / 0.22);
+  font-size: 0.9rem;
+}

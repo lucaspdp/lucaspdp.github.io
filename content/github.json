@@ -1,0 +1,10 @@
+{
+  "since": 2019,
+  "followers": 1,
+  "stars": 2,
+  "languages": [
+    { "name": "JavaScript", "share": 65 },
+    { "name": "HTML", "share": 22 },
+    { "name": "CSS", "share": 13 }
+  ]
+}

@@ -1,0 +1,90 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: linear-gradient(var(--noite) 0%, #1119a8 38%, var(--cobalto) 78%);
+  cursor: crosshair;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem var(--gutter);
+  padding: 7rem var(--gutter) clamp(1.5rem, 4vh, 3rem);
+}
+
+.title {
+  grid-column: 1 / -1;
+}
+
+.role {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  margin-bottom: 0.9rem;
+  animation: fade 0.8s 0.9s both;
+}
+
+.name {
+  font-size: clamp(5rem, 19.5vw, 21rem);
+  line-height: 0.78;
+  margin-left: -0.035em;
+  user-select: none;
+}
+
+.word {
+  display: block;
+  overflow: hidden;
+  /* sobra em cima para o acento e embaixo para não cortar a base */
+  padding: 0.04em 0 0.02em;
+}
+
+.word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: rise 0.9s var(--ease) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.045s);
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  line-height: 1.45;
+  animation: fade 0.8s 1.05s both;
+}
+
+.log {
+  animation: fade 0.8s 1.2s both;
+  cursor: default;
+}
+
+@media (max-width: 820px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .name {
+    font-size: 27vw;
+  }
+}
