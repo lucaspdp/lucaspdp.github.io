@@ -32,7 +32,7 @@ export default function Hero({ t }: { t: Content['hero'] }) {
 
         <p className={s.lead}>{t.lead}</p>
         <div className={s.log}>
-          <EventLog title={t.logTitle} hint={t.hint} />
+          <EventLog title={t.logTitle} hint={t.hint} hintTouch={t.hintTouch} />
         </div>
       </div>
     </section>

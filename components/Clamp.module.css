@@ -1,0 +1,32 @@
+.toggle {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .text:not([data-open]) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    margin-top: 0.15rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    color: var(--sinal);
+  }
+
+  .toggle:active {
+    opacity: 0.7;
+  }
+}

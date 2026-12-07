@@ -13,6 +13,10 @@ const es: Content = {
     about: 'Sobre mí',
     work: 'Trabajo',
     contact: 'Contacto',
+    menu: 'Menú',
+    close: 'Cerrar',
+    skip: 'Saltar al contenido',
+    languages: { pt: 'Português', en: 'English', es: 'Español' },
   },
 
   hero: {
@@ -20,6 +24,7 @@ const es: Content = {
     lead: 'Construyo sistemas web de punta a punta: la API, la base de datos, el tiempo real y la interfaz que alguien va a usar todo el día.',
     logTitle: 'Línea abierta',
     hint: 'Haz clic en el fondo para emitir un evento.',
+    hintTouch: 'Toca el fondo para emitir un evento.',
   },
 
   about: {
@@ -57,6 +62,8 @@ const es: Content = {
     intro:
       'Lo que más toco vive en repositorios privados. Así que va sin nombres y sin capturas: qué hace cada sistema y con qué está hecho.',
     stackLabel: 'Tecnologías',
+    more: 'Ver más',
+    less: 'Ver menos',
     cases: [
       {
         name: 'CRM y ERP multi-tenant',
@@ -108,6 +115,8 @@ const es: Content = {
     open: 'Abrir el Zoeirômetro',
     code: 'Ver el código',
     examsTitle: 'Los ocho exámenes y el peso de cada uno',
+    weightLabel: 'peso',
+    points: 'pts',
     exams: [
       { name: 'Vitrine', weight: 15, what: 'Nombre, bio, lugar, sitio, contacto y README de perfil' },
       { name: 'Capricho', weight: 15, what: 'Descripción, licencia, temas y sitio de los repositorios' },
@@ -128,6 +137,7 @@ const es: Content = {
     body: 'El botón copia el saludo. Después es pegarlo en el mensaje y enviar.',
     copy: 'Copiar “OI MEU CHAPA!”',
     copied: 'Copiado',
+    copyFailed: 'No se pudo copiar. Escríbelo: OI MEU CHAPA!',
     place: 'São José do Rio Preto, Brasil',
     built: 'Hecho con Next.js y three.js',
   },

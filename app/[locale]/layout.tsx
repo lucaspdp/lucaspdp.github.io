@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import { fontVars } from '../fonts'
-import { buildMetadata } from '../metadata'
+import { buildMetadata, viewport } from '../metadata'
 import type { Locale } from '@/lib/site'
 import '../globals.css'
+
+export { viewport }
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> }
 

@@ -1,12 +1,12 @@
 .contact {
   background: var(--cobalto);
-  padding-top: clamp(4rem, 9vw, 8rem);
+  padding-top: clamp(3.5rem, 9vw, 8rem);
   overflow: hidden;
 }
 
 .band {
   width: max-content;
-  font-size: clamp(6rem, 24vw, 26rem);
+  font-size: clamp(4.5rem, 24vw, 26rem);
   line-height: 0.8;
   white-space: nowrap;
   color: var(--sinal);
@@ -15,7 +15,7 @@
 }
 
 .inner {
-  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) clamp(3rem, 7vw, 6rem);
   max-width: 62rem;
 }
 
@@ -30,42 +30,89 @@
 .body {
   margin-top: 1.2rem;
   max-width: 34rem;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: var(--fs-lead);
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.8rem;
-  margin-top: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
   font-weight: 600;
 }
 
-.copy {
-  padding: 0.9rem 1.5rem;
-  border: 0;
+.copy,
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
   border-radius: 99px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.copy {
+  display: inline-grid;
+  grid-column: 1 / -1;
+  border: 0;
   background: var(--sinal);
   color: var(--noite);
   font-weight: 600;
   transition: scale 0.2s var(--ease);
 }
 
-.copy:hover {
-  scale: 1.04;
+.copy > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.copy > [data-off] {
+  opacity: 0;
 }
 
 .copy:active {
   scale: 0.97;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1.4rem var(--gutter);
-  border-top: 1.5px solid rgb(232 235 255 / 0.22);
-  font-size: 0.9rem;
+.link {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.link:active {
+  background: var(--gelo);
+  color: var(--cobalto);
+}
+
+.failed {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 480px) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    scale: 1.04;
+  }
+
+  .copy:active {
+    scale: 0.97;
+  }
+
+  .link:hover {
+    background: var(--gelo);
+    color: var(--cobalto);
+    box-shadow: none;
+  }
 }

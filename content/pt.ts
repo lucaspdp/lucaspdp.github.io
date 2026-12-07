@@ -11,6 +11,10 @@ const pt = {
     about: 'Sobre',
     work: 'Trabalho',
     contact: 'Contato',
+    menu: 'Menu',
+    close: 'Fechar',
+    skip: 'Pular para o conteúdo',
+    languages: { pt: 'Português', en: 'English', es: 'Español' },
   },
 
   hero: {
@@ -18,6 +22,7 @@ const pt = {
     lead: 'Construo sistemas web de ponta a ponta: a API, o banco, o tempo real e a interface que alguém vai usar o dia inteiro.',
     logTitle: 'Linha aberta',
     hint: 'Clique no fundo para emitir um evento.',
+    hintTouch: 'Toque no fundo para emitir um evento.',
   },
 
   about: {
@@ -55,6 +60,8 @@ const pt = {
     intro:
       'O que eu mais mexo fica em repositório privado. Então vai sem nome e sem print: o que cada sistema faz e com o que foi feito.',
     stackLabel: 'Tecnologias',
+    more: 'Ver mais',
+    less: 'Ver menos',
     cases: [
       {
         name: 'CRM e ERP multi-tenant',
@@ -106,6 +113,8 @@ const pt = {
     open: 'Abrir o Zoeirômetro',
     code: 'Ver o código',
     examsTitle: 'Os oito exames e o peso de cada um',
+    weightLabel: 'peso',
+    points: 'pts',
     exams: [
       { name: 'Vitrine', weight: 15, what: 'Nome, bio, local, site, contato e README de perfil' },
       { name: 'Capricho', weight: 15, what: 'Descrição, licença, tópicos e site dos repositórios' },
@@ -126,6 +135,7 @@ const pt = {
     body: 'O botão copia a saudação. Depois é colar na mensagem e mandar.',
     copy: 'Copiar “OI MEU CHAPA!”',
     copied: 'Copiado',
+    copyFailed: 'Não deu para copiar. Digita aí: OI MEU CHAPA!',
     place: 'São José do Rio Preto, SP',
     built: 'Feito com Next.js e three.js',
   },

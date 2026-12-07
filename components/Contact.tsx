@@ -15,7 +15,7 @@ const GREETING = 'OI MEU CHAPA!'
 export default function Contact({ t }: { t: Content['contact'] }) {
   const section = useRef<HTMLElement>(null)
   const band = useRef<HTMLParagraphElement>(null)
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -38,11 +38,12 @@ export default function Contact({ t }: { t: Content['contact'] }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(GREETING)
-      setCopied(true)
+      setStatus('copied')
       emit('copiar', GREETING)
-      setTimeout(() => setCopied(false), 2500)
+      setTimeout(() => setStatus('idle'), 2500)
     } catch {
       // sem permissão de clipboard o visitante ainda pode digitar
+      setStatus('failed')
     }
   }
 
@@ -57,18 +58,28 @@ export default function Contact({ t }: { t: Content['contact'] }) {
         <p className={s.body}>{t.body}</p>
 
         <p className={s.actions}>
+          {/* os dois textos ocupam a mesma célula, então o botão não muda
+              de tamanho quando troca */}
           <button type="button" className={s.copy} onClick={copy}>
-            {copied ? t.copied : t.copy}
+            <span aria-hidden={status === 'copied'} data-off={status === 'copied' || undefined}>
+              {t.copy}
+            </span>
+            <span aria-hidden={status !== 'copied'} data-off={status !== 'copied' || undefined}>
+              {t.copied}
+            </span>
           </button>
-          <a href={links.linkedin}>LinkedIn</a>
-          <a href={links.github}>GitHub</a>
+          <a className={s.link} href={links.linkedin}>
+            LinkedIn
+          </a>
+          <a className={s.link} href={links.github}>
+            GitHub
+          </a>
+        </p>
+
+        <p role="status" className={status === 'failed' ? s.failed : 'sr-only'}>
+          {status === 'copied' ? t.copied : status === 'failed' ? t.copyFailed : ''}
         </p>
       </div>
-
-      <footer className={s.footer}>
-        <span>{t.place}</span>
-        <span>{t.built}</span>
-      </footer>
     </section>
   )
 }

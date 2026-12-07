@@ -2,7 +2,7 @@ import { Big_Shoulders, Instrument_Sans, Martian_Mono } from 'next/font/google'
 
 export const display = Big_Shoulders({
   subsets: ['latin'],
-  weight: ['700', '900'],
+  weight: ['900'],
   variable: '--font-display',
 })
 

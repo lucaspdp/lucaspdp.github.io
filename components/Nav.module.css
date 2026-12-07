@@ -1,76 +1,187 @@
-/* difference faz o menu virar amarelo no cobalto e escuro no gelo sem
-   precisar saber em que seção está */
+/* No topo o menu é transparente sobre o hero. Depois de rolar ganha fundo,
+   porque passa por cima de seções claras e escuras. */
 .nav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 1.1rem var(--gutter);
-  color: #fff;
-  mix-blend-mode: difference;
+  gap: 1rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) var(--gutter) 0.6rem;
+  color: var(--gelo);
   font-size: 0.95rem;
-  transition: translate 0.45s var(--ease);
+  transition:
+    translate 0.45s var(--ease),
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+:global(html[data-scrolled]) .nav {
+  background: rgb(10 13 56 / 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(232 235 255 / 0.12);
 }
 
 :global(html[data-scroll='down']) .nav:not(:focus-within) {
   translate: 0 -110%;
 }
 
-.nav a {
+.nav a,
+.panel a {
   text-decoration: none;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin-right: auto;
   font-family: var(--font-mono), monospace;
   font-weight: 600;
   font-size: 0.85rem;
-  margin-right: auto;
 }
 
-.links,
-.langs {
-  display: flex;
-  gap: 1.6rem;
+/* ---- telefone: botão + painel ---- */
+
+.inline {
+  display: none;
 }
 
-.links a {
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  margin-right: -0.9rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.toggle:active {
+  background: rgb(232 235 255 / 0.14);
+}
+
+.bars {
   position: relative;
-  padding: 0.3rem 0;
+  width: 1.25rem;
+  height: 0.5rem;
 }
 
-.links a::after {
+.bars::before,
+.bars::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
+  inset: 0 0 auto;
   height: 2px;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--ease);
 }
 
-.links a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.bars::after {
+  inset: auto 0 0;
 }
 
-.langs {
-  gap: 0.2rem;
+.cross::before {
+  top: calc(50% - 1px);
+  rotate: 45deg;
+}
+
+.cross::after {
+  bottom: calc(50% - 1px);
+  rotate: -45deg;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: max(0.6rem, env(safe-area-inset-top)) var(--gutter)
+    max(1.5rem, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--noite);
+  color: var(--gelo);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -1.5rem;
+  transition:
+    opacity 0.25s,
+    translate 0.4s var(--ease),
+    visibility 0s 0.4s;
+}
+
+.panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.25s,
+    translate 0.4s var(--ease);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+}
+
+.panelLinks {
+  margin-top: clamp(1.5rem, 8svh, 4rem);
+  font-size: clamp(2.25rem, min(13vw, 9svh), 4.5rem);
+  line-height: var(--lh-display);
+}
+
+.panelLinks li {
+  border-top: 1.5px solid rgb(232 235 255 / 0.16);
+}
+
+.panelLinks li:last-child {
+  border-bottom: 1.5px solid rgb(232 235 255 / 0.16);
+}
+
+.panelLinks a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.22em 0 0.16em;
+}
+
+.panelLinks a:active {
+  color: var(--sinal);
+}
+
+.index {
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+/* ---- idiomas (no cabeçalho e no painel) ---- */
+
+.langs ul {
+  display: flex;
+  gap: 0.25rem;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--fs-meta);
 }
 
 .langs a {
-  display: block;
-  padding: 0.3rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
   border-radius: 99px;
-  opacity: 0.6;
-}
-
-.langs a:hover {
-  opacity: 1;
+  opacity: 0.75;
 }
 
 .langs a[aria-current] {
@@ -78,8 +189,73 @@
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
-@media (max-width: 720px) {
-  .links {
+.panelLangs {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.panelLangs ul {
+  gap: 0.6rem;
+  font-size: var(--fs-small);
+}
+
+.panelLangs a {
+  min-width: 3.5rem;
+}
+
+/* ---- tablet para cima: menu em linha ---- */
+
+@media (min-width: 768px) {
+  .nav {
+    gap: 1.6rem;
+  }
+
+  .inline {
+    display: block;
+  }
+
+  .toggle,
+  .panel {
     display: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 1.6rem;
+  }
+
+  .links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+  }
+
+  .links a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.5rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s var(--ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .langs a:hover {
+    opacity: 1;
+  }
+
+  .toggle:hover {
+    background: rgb(232 235 255 / 0.14);
   }
 }

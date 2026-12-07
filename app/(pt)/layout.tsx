@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { fontVars } from '../fonts'
-import { buildMetadata } from '../metadata'
+import { buildMetadata, viewport } from '../metadata'
 import '../globals.css'
+
+export { viewport }
 
 export const metadata = buildMetadata('pt')
 

@@ -6,7 +6,7 @@ import s from './EventLog.module.css'
 
 const VISIBLE = 5
 
-const clock = (d: Date) => d.toLocaleTimeString('pt-BR', { hour12: false })
+const clock = (d: Date) => d.toLocaleTimeString(document.documentElement.lang || 'pt-BR', { hour12: false })
 
 function elapsed(seconds: number) {
   const m = String(Math.floor(seconds / 60)).padStart(2, '0')
@@ -14,7 +14,9 @@ function elapsed(seconds: number) {
   return `${m}:${sec}`
 }
 
-export default function EventLog({ title, hint }: { title: string; hint: string }) {
+type Props = { title: string; hint: string; hintTouch: string }
+
+export default function EventLog({ title, hint, hintTouch }: Props) {
   const [events, setEvents] = useState<LineEvent[]>([])
   const [seconds, setSeconds] = useState(0)
 
@@ -48,13 +50,15 @@ export default function EventLog({ title, hint }: { title: string; hint: string 
       <header className={s.head}>
         <span className={s.dot} />
         <span>{title}</span>
-        <time className={s.elapsed}>{elapsed(seconds)}</time>
+        <span className={s.elapsed}>{elapsed(seconds)}</span>
       </header>
 
       <ol className={s.list} aria-live="off">
         {events.map((e) => (
           <li key={e.id} className={e.dir === 'out' ? s.out : s.in}>
-            <span className={s.time}>{clock(e.at)}</span>
+            <time className={s.time} dateTime={e.at.toISOString()}>
+              {clock(e.at)}
+            </time>
             <span className={s.arrow}>{e.dir === 'out' ? '→' : '←'}</span>
             <span className={s.name}>{e.name}</span>
             {e.data && <span className={s.data}>{e.data}</span>}
@@ -62,7 +66,11 @@ export default function EventLog({ title, hint }: { title: string; hint: string 
         ))}
       </ol>
 
-      <p className={s.hint}>{hint}</p>
+      {/* o CSS mostra uma das duas conforme o ponteiro */}
+      <p className={s.hint}>
+        <span className={s.fine}>{hint}</span>
+        <span className={s.coarse}>{hintTouch}</span>
+      </p>
     </aside>
   )
 }

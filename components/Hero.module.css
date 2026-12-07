@@ -5,7 +5,6 @@
   align-items: flex-end;
   overflow: hidden;
   background: linear-gradient(var(--noite) 0%, #1119a8 38%, var(--cobalto) 78%);
-  cursor: crosshair;
 }
 
 .field {
@@ -18,10 +17,11 @@
   position: relative;
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
-  gap: 1.5rem var(--gutter);
-  padding: 7rem var(--gutter) clamp(1.5rem, 4vh, 3rem);
+  gap: clamp(0.9rem, 2.6svh, 1.5rem) var(--gutter);
+  padding: clamp(4.25rem, 12svh, 7rem) var(--gutter)
+    max(clamp(1.1rem, 3svh, 3rem), env(safe-area-inset-bottom));
 }
 
 .title {
@@ -29,13 +29,17 @@
 }
 
 .role {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  margin-bottom: 0.9rem;
+  font-size: clamp(0.9375rem, 0.85rem + 0.5vw, 1.25rem);
+  line-height: 1.35;
+  margin-bottom: 0.7rem;
+  text-wrap: balance;
   animation: fade 0.8s 0.9s both;
 }
 
+/* O nome ocupa a largura no telefone, mas nunca mais que uma fatia da
+   altura: é o svh que impede o hero de estourar a dobra em tela baixa. */
 .name {
-  font-size: clamp(5rem, 19.5vw, 21rem);
+  font-size: min(27vw, 21svh);
   line-height: 0.78;
   margin-left: -0.035em;
   user-select: none;
@@ -69,22 +73,71 @@
 
 .lead {
   max-width: 34rem;
-  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-size: var(--fs-lead);
   line-height: 1.45;
+  text-wrap: pretty;
   animation: fade 0.8s 1.05s both;
 }
 
 .log {
   animation: fade 0.8s 1.2s both;
-  cursor: default;
 }
 
-@media (max-width: 820px) {
+/* telefone baixo (SE e afins): o texto de apoio cede para tudo caber */
+@media (max-width: 767px) and (max-height: 700px) {
+  .lead {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 768px) {
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
   }
 
   .name {
-    font-size: 27vw;
+    font-size: min(24vw, 24svh);
+  }
+}
+
+@media (min-width: 1100px) {
+  .name {
+    font-size: clamp(5rem, min(19.5vw, 27svh), 21rem);
+  }
+}
+
+/* paisagem baixa (telefone deitado): nome em uma linha e sem o log */
+@media (max-height: 480px) and (orientation: landscape) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 4rem;
+  }
+
+  .name {
+    font-size: min(11.5vw, 30svh);
+  }
+
+  .word {
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .word + .word {
+    margin-left: 0.22em;
+  }
+
+  .log {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero {
+    cursor: crosshair;
+  }
+
+  .log {
+    cursor: default;
   }
 }

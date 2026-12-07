@@ -13,6 +13,10 @@ const en: Content = {
     about: 'About',
     work: 'Work',
     contact: 'Contact',
+    menu: 'Menu',
+    close: 'Close',
+    skip: 'Skip to content',
+    languages: { pt: 'Português', en: 'English', es: 'Español' },
   },
 
   hero: {
@@ -20,6 +24,7 @@ const en: Content = {
     lead: 'I build web systems end to end: the API, the database, the realtime layer and the interface someone will use all day.',
     logTitle: 'Open line',
     hint: 'Click the background to emit an event.',
+    hintTouch: 'Tap the background to emit an event.',
   },
 
   about: {
@@ -57,6 +62,8 @@ const en: Content = {
     intro:
       'Most of what I work on lives in private repositories. So no names and no screenshots: what each system does and what it is made of.',
     stackLabel: 'Technologies',
+    more: 'Read more',
+    less: 'Read less',
     cases: [
       {
         name: 'Multi-tenant CRM and ERP',
@@ -108,6 +115,8 @@ const en: Content = {
     open: 'Open Zoeirômetro',
     code: 'View the code',
     examsTitle: 'The eight exams and how much each one weighs',
+    weightLabel: 'weight',
+    points: 'pts',
     exams: [
       { name: 'Vitrine', weight: 15, what: 'Name, bio, location, site, contact and profile README' },
       { name: 'Capricho', weight: 15, what: 'Description, license, topics and homepage of the repositories' },
@@ -128,6 +137,7 @@ const en: Content = {
     body: 'The button copies the greeting. Then paste it into a message and send.',
     copy: 'Copy “OI MEU CHAPA!”',
     copied: 'Copied',
+    copyFailed: 'Could not copy. Just type it: OI MEU CHAPA!',
     place: 'São José do Rio Preto, Brazil',
     built: 'Built with Next.js and three.js',
   },
